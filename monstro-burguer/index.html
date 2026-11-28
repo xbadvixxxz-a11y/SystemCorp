@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monstro Burguer</title>
+<meta name="description" content="Monstro Burguer — hambúrgueres artesanais em Uberlândia. Monte seu pedido e envie pelo WhatsApp.">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800;1,900&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --laranja:#ff7a00;--laranja-esc:#e86a00;--laranja-suave:rgba(255,122,0,.14);
+  --preto:#0c0c0c;--painel:#151515;--painel-2:#1c1c1c;--linha:#2a2a2a;
+  --texto:#fff;--cinza:#b3b3b3;--cinza-2:#8a8a8a;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--preto);color:var(--texto);font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;overflow-x:hidden}
+h1,h2,h3{margin:0;line-height:1;text-transform:uppercase}
+button{font:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+main{overflow-x:clip}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
+.titulo{font-weight:900;font-style:italic;letter-spacing:-.01em}
+.titulo em{color:var(--laranja);font-style:italic}
+.olho{display:block;color:var(--laranja);font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.script{font-family:"Kaushan Script",cursive;color:var(--laranja);text-transform:none}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.85rem;text-decoration:none;padding:13px 24px;border-radius:999px;border:2px solid transparent;transition:background .2s,color .2s,transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-laranja{background:var(--laranja);color:#fff;box-shadow:0 8px 22px rgba(255,122,0,.3)}
+.btn-laranja:hover{background:var(--laranja-esc)}
+.btn-contorno{border-color:#fff;color:#fff;background:rgba(0,0,0,.25)}
+.btn-contorno:hover{background:#fff;color:#111}
+.btn-contorno-laranja{border-color:var(--laranja);color:var(--laranja);background:transparent}
+.btn-contorno-laranja:hover{background:var(--laranja);color:#fff}
+
+/* Fumaça de fundo */
+.fumaca{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--preto)}
+.fumaca video{width:100%;height:100%;object-fit:cover;opacity:.32;filter:sepia(.5) saturate(1.6) hue-rotate(-12deg) brightness(.85)}
+.fumaca::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 35%,rgba(0,0,0,.6) 100%)}
+@media (prefers-reduced-motion:reduce){.fumaca video{display:none}}
+
+/* Barra de informações */
+.topinfo{background:#080808;border-bottom:1px solid var(--linha);font-size:.75rem;color:var(--cinza)}
+.topinfo .wrap{display:flex;align-items:center;justify-content:center;gap:28px;height:34px}
+.topinfo span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.topinfo svg{width:14px;height:14px;color:var(--laranja);flex:none}
+@media (max-width:760px){.topinfo .end,.topinfo .ent{display:none}}
+
+/* Topo */
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;height:74px}
+.marca img{height:60px;width:auto;mix-blend-mode:lighten}
+nav.menu{display:flex;gap:26px}
+nav.menu a{font-weight:600;font-size:.86rem;text-decoration:none;color:#eee;padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav.menu a:hover,nav.menu a.ativo{color:var(--laranja);border-color:var(--laranja)}
+.topo-acoes{display:flex;align-items:center;gap:12px}
+.btn-cart{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:#fff;display:grid;place-items:center;transition:background .2s}
+.btn-cart:hover{background:var(--painel-2)}
+.btn-cart svg{width:24px;height:24px}
+.badge{position:absolute;top:2px;right:0;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--laranja);color:#fff;font-size:.68rem;font-weight:800;display:grid;place-items:center}
+.badge.pulse{animation:pulse .4s ease}
+@keyframes pulse{50%{transform:scale(1.4)}}
+.topo .btn{padding:11px 20px;font-size:.8rem}
+@media (max-width:980px){nav.menu{display:none}}
+@media (max-width:420px){.topo .btn-laranja{display:none}}
+
+/* Hero em carrossel */
+.hero{position:relative;overflow:hidden;isolation:isolate;min-height:calc(100svh - 108px);display:flex;flex-direction:column;justify-content:center;background:#0a0604}
+/* Imagem de fundo imersiva */
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;transition:opacity .8s ease,filter .8s ease}
+.hero[data-slide="1"] .hero-bg,.hero[data-slide="2"] .hero-bg{opacity:.28;filter:blur(6px) saturate(.8)}
+.hero-bg .kb{position:absolute;inset:-4%;animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12) translate(-1.5%,1%)}}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:55% 42%;transform:translate3d(var(--mx,0px),calc(var(--my,0px) + var(--py,0px)),0) scale(var(--sc,1.04));will-change:transform;transition:transform .25s ease-out}
+.hero-bg::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(40% 45% at 62% 46%,rgba(255,150,40,.28),transparent 70%);mix-blend-mode:screen;animation:clarao 3.2s ease-in-out infinite}
+@keyframes clarao{0%,100%{opacity:.55}45%{opacity:1}55%{opacity:.7}}
+.hero-bg::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(8,5,3,.94) 0%,rgba(8,5,3,.7) 32%,rgba(8,5,3,.05) 62%),linear-gradient(0deg,var(--preto) 0%,transparent 22%),linear-gradient(180deg,rgba(8,5,3,.6) 0%,transparent 18%)}
+.hero-bg .desfoque{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(28px) saturate(1.3);opacity:.5;transform:none}
+@media (min-width:900px){
+  .hero-bg .kb{left:auto;right:-1%;width:min(60%,860px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(0deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 30%);}
+  .hero-bg img:not(.desfoque){object-position:50% 50%}
+  .hero-bg::after{background:linear-gradient(90deg,rgba(8,5,3,.9) 0%,rgba(8,5,3,.55) 35%,rgba(8,5,3,0) 60%),linear-gradient(0deg,var(--preto) 0%,transparent 22%),linear-gradient(180deg,rgba(8,5,3,.5) 0%,transparent 16%)}
+}
+@media (max-width:899px){
+  .hero-bg .desfoque{display:none}
+  .hero{justify-content:flex-end;min-height:calc(100svh - 108px)}
+  .hero-bg img{object-position:50% 30%}
+  .hero-bg::after{background:linear-gradient(0deg,var(--preto) 6%,rgba(8,5,3,.88) 38%,rgba(8,5,3,.15) 70%,rgba(8,5,3,.45) 100%)}
+}
+.slides{display:grid;position:relative;z-index:2;width:100%}
+.slide{grid-area:1/1;display:grid;grid-template-columns:1fr;align-items:center;gap:8px;padding:20px 16px 34px;position:relative;z-index:2;max-width:1200px;width:100%;margin:0 auto;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
+.slide.ativo{opacity:1;visibility:visible}
+.slide .texto{position:relative;z-index:2}
+.slide .texto>*{transform:translateY(24px);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.slide.ativo .texto>*{transform:none;opacity:1}
+.slide.ativo .texto>:nth-child(2){transition-delay:.08s}
+.slide.ativo .texto>:nth-child(3){transition-delay:.16s}
+.slide.ativo .texto>:nth-child(4){transition-delay:.24s}
+.slide h1,.slide .h1{font-size:clamp(2.5rem,7.5vw,4.3rem);font-weight:900;font-style:italic;letter-spacing:-.02em;line-height:.95;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.slide h1 em,.slide .h1 em{display:block;color:var(--laranja);font-style:italic}
+.slide p{color:#e6e6e6;font-weight:500;max-width:38ch;margin:16px 0 24px;font-size:1.02rem}
+.slide .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.slide .foto{position:relative;z-index:1;max-width:460px;width:100%;margin:0 auto}
+.slide .foto::before{content:"";position:absolute;inset:14% 8% 14%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,122,0,.42),transparent);filter:blur(34px);z-index:-1;animation:brilho 5s ease-in-out infinite}
+@keyframes brilho{50%{opacity:.55;transform:scale(1.08)}}
+.slide .foto img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 45%;transform:translateY(var(--py,0px)) rotate(var(--rot,0deg)) scale(var(--sc,1));will-change:transform;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%)}
+.slide.ativo .foto{animation:flutuar 5s ease-in-out infinite}
+@keyframes flutuar{50%{translate:0 -14px}}
+.slide .foto img{transition:scale .9s cubic-bezier(.2,.8,.2,1)}
+.slide:not(.ativo) .foto img{scale:.85}
+.hero-nav{position:relative;z-index:3;width:100%;display:flex;align-items:center;gap:14px;max-width:1200px;margin:0 auto;padding:0 16px 26px}
+.contador{font-weight:700;font-size:.8rem;color:var(--cinza);letter-spacing:.06em}
+.contador b{color:#fff}
+.progresso{display:flex;gap:6px}
+.progresso button{width:34px;height:4px;border:0;border-radius:4px;background:#3a3a3a;padding:0;position:relative;overflow:hidden}
+.progresso button.ativo::after{content:"";position:absolute;inset:0;background:var(--laranja);transform-origin:left;animation:encher var(--tempo,6s) linear forwards}
+.progresso.pausado button.ativo::after{animation-play-state:paused}
+@keyframes encher{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.seta-hero{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.seta-hero:hover{background:var(--laranja);border-color:var(--laranja)}
+.seta-hero svg{width:18px;height:18px}
+.hero-nav .setas-hero{margin-left:auto;display:flex;gap:8px}
+@media (min-width:900px){
+  .slide{grid-template-columns:1.1fr 1fr;padding:16px 16px 8px;min-height:480px}
+  .slide .foto{margin:0 0 0 auto}
+}
+@media (max-width:899px){
+  .slide{padding-top:0;gap:0}
+  .slide .foto{display:none}
+  .slide .foto img{aspect-ratio:auto;height:46svh;min-height:300px}
+  .slide .texto{margin-top:0}
+  .slide{padding-bottom:18px}
+    }
+
+/* Gergelins */
+.gergelim{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;transform:translateY(calc(var(--sy,0) * -0.3px))}
+.gergelim i{position:absolute;left:var(--x);bottom:-12px;width:var(--t);height:var(--t);border-radius:50%;background:#ffd08a;box-shadow:0 0 6px 2px rgba(255,140,30,.9),0 0 14px 4px rgba(255,90,0,.45);opacity:0;animation:subir var(--dur) linear var(--del) infinite}
+@keyframes subir{0%{opacity:0;transform:translate(0,0) scale(1)}10%{opacity:1}70%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),calc(-1 * var(--alt))) scale(.3)}}
+
+
+/* Destaques */
+.destaques{background:rgba(16,16,16,.8);border-block:1px solid var(--linha);position:relative;z-index:2}
+.destaques .wrap{display:grid;grid-template-columns:1fr 1fr}
+.destaque{display:flex;gap:12px;align-items:center;padding:18px 10px}
+.destaque svg{flex:none;width:34px;height:34px;color:var(--laranja)}
+.destaque h3{font-size:.85rem;font-weight:800;text-transform:none}
+.destaque p{margin:2px 0 0;font-size:.74rem;color:var(--cinza)}
+@media (min-width:900px){
+  .destaques .wrap{grid-template-columns:repeat(4,1fr)}
+  .destaque{padding:20px 22px}
+  .destaque+.destaque{border-left:1px solid var(--linha)}
+}
+
+/* Faixa que corre com a rolagem */
+.faixa{background:var(--laranja);color:#fff;overflow:hidden;white-space:nowrap;border-block:2px solid #111;transform:rotate(-1.5deg);margin:14px -10px 0;position:relative;z-index:2}
+.faixa div{display:inline-flex;gap:28px;padding:10px 0;font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(1rem,2.6vw,1.3rem);transform:translateX(var(--fx,0px));will-change:transform}
+.faixa span::after{content:"★";margin-left:28px;color:#111}
+
+/* Seções */
+section.bloco{position:relative;padding:56px 0 20px}
+.sec-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.sec-topo h2{font-size:clamp(1.9rem,5vw,2.7rem)}
+.setas{display:flex;gap:8px}
+.seta{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--linha);background:var(--painel);color:#fff;font-size:1.3rem;line-height:1;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.seta:hover{background:var(--laranja);border-color:var(--laranja)}
+
+/* Cardápio: coluna de texto + trilho */
+.cardapio-grade{display:grid;grid-template-columns:1fr;gap:22px;align-items:center}
+.intro h2{font-size:clamp(2rem,5vw,2.8rem)}
+.intro p{color:var(--cinza);margin:14px 0 20px;max-width:34ch}
+.intro .linha-acoes{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.intro .script{font-size:1.5rem;transform:rotate(-6deg)}
+@media (min-width:980px){.cardapio-grade{grid-template-columns:300px 1fr}}
+
+.trilho{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;padding:8px 16px 22px;margin:0 -16px;scrollbar-width:thin;scrollbar-color:var(--laranja) var(--painel);-webkit-overflow-scrolling:touch}
+.trilho::-webkit-scrollbar{height:6px}
+.trilho::-webkit-scrollbar-track{background:var(--painel);border-radius:6px}
+.trilho::-webkit-scrollbar-thumb{background:var(--laranja);border-radius:6px}
+@media (min-width:980px){.cardapio-grade .trilho{margin:0;padding:8px 2px 22px}}
+
+.card{flex:0 0 240px;scroll-snap-align:start;background:linear-gradient(180deg,#1b1b1b,#121212);border:1px solid var(--linha);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--laranja);box-shadow:0 12px 30px rgba(255,122,0,.15)}
+.card .foto{position:relative;overflow:hidden;height:170px;background:#0e0e0e}
+.card .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;--sc:1.12;transform:translateY(var(--py,0px)) rotate(var(--rot,0deg)) scale(var(--sc));transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.card:hover .foto img{--sc:1.2}
+.card.bebida .foto{height:130px;background:#fff}
+.card.bebida .foto img{object-fit:contain;padding:18px 24px;--sc:1}
+.card.bebida:hover .foto img{--sc:1.08}
+.card .corpo{padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:.98rem;font-weight:800;text-transform:none}
+.card .desc{margin:0;color:var(--cinza-2);font-size:.8rem;line-height:1.4;flex:1}
+.card .rodape{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px}
+.preco{font-weight:900;font-style:italic;font-size:1.25rem;color:var(--laranja)}
+.add{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none;border:0;border-radius:999px;background:var(--laranja);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.04em;padding:8px 13px;transition:background .2s,transform .2s}
+.add:hover{background:var(--laranja-esc);transform:scale(1.05)}
+.add.ok{background:#fff;color:#111}
+
+/* Trio: história, ingredientes, combo */
+.trio{display:grid;grid-template-columns:1fr;gap:16px;padding:56px 0 20px}
+.painel{position:relative;border:1px solid var(--linha);border-radius:16px;overflow:hidden;background:rgba(21,21,21,.85);min-height:260px}
+.historia{display:grid;grid-template-columns:1fr}
+.historia .texto{padding:24px;position:relative;z-index:1}
+.historia h2{font-size:clamp(1.7rem,4vw,2.1rem)}
+.historia p{color:var(--cinza);font-size:.88rem;margin:12px 0 18px}
+.historia .foto{position:relative;min-height:200px}
+.historia .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--sc,1.1)) rotate(var(--rot,0deg))}
+.historia .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,21,21,1),rgba(21,21,21,0) 45%)}
+.ingredientes{padding:24px}
+.ingredientes h2{font-size:clamp(1.5rem,3.6vw,1.9rem)}
+.ingredientes p{color:var(--cinza);font-size:.88rem;margin:10px 0 18px}
+.icones{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.icone span{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 8px;border-radius:50%;background:var(--painel-2);border:1.5px solid var(--linha);font-size:1.6rem;transition:transform .3s,border-color .3s}
+.icone:hover span{transform:translateY(-4px) rotate(-8deg);border-color:var(--laranja)}
+.icone small{display:block;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#ddd}
+.promo{background:linear-gradient(135deg,#ff8a1a,#e85d00);border-color:transparent;display:grid;grid-template-columns:1fr}
+.promo .texto{padding:26px 24px;position:relative;z-index:2}
+.promo .olho{color:#111}
+.promo h2{font-size:clamp(2.1rem,5.5vw,2.8rem);color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.promo h2 em{color:#111;font-style:italic}
+.promo p{margin:10px 0 6px;color:#1b0d00;font-weight:600;font-size:.9rem;max-width:28ch}
+.promo .preco-combo{font-weight:900;font-style:italic;font-size:2.4rem;line-height:1;color:#fff;margin:8px 0 16px}
+.promo .preco-combo small{display:block;font-size:.8rem;letter-spacing:.1em;color:#1b0d00;font-style:normal;font-weight:800;margin-bottom:2px}
+.promo .btn{background:#111;color:#fff}
+.promo .btn:hover{background:#000}
+.promo .foto{position:relative;min-height:220px}
+.promo .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:rotate(var(--rot,0deg)) scale(var(--sc,1.1));-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
+@media (min-width:760px){
+  .historia{grid-template-columns:1.1fr 1fr}
+  .promo{grid-template-columns:1.1fr 1fr;align-items:center}
+}
+@media (min-width:1100px){
+  .trio{grid-template-columns:1.25fr 1fr 1.25fr}
+  .historia,.promo{grid-template-columns:1fr}
+  .historia .foto{min-height:170px;order:-1}
+  .historia .foto::after{background:linear-gradient(0deg,rgba(21,21,21,1),rgba(21,21,21,0) 60%)}
+  .promo{grid-template-columns:1.1fr .9fr}
+}
+
+/* Onde estamos */
+.local .wrap{display:grid;grid-template-columns:1fr;gap:22px}
+.info-lista{display:grid;gap:14px}
+.info{display:flex;gap:14px;align-items:flex-start;background:rgba(21,21,21,.85);border:1px solid var(--linha);border-radius:14px;padding:16px 18px}
+.info svg{flex:none;width:28px;height:28px;color:var(--laranja);margin-top:2px}
+.info h3{font-size:.95rem;font-weight:800;color:var(--laranja)}
+.info p{margin:4px 0 0;color:#e5e5e5;font-size:.92rem}
+.info .btn{margin-top:12px;padding:9px 16px;font-size:.75rem}
+.status{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:.7rem;font-weight:700;text-transform:none;letter-spacing:0;vertical-align:middle}
+.info .status{margin-left:8px}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.status.aberto{background:rgba(37,211,102,.15);color:#3ddc7a}
+.status.aberto::before{animation:piscar 1.4s ease-in-out infinite}
+.status.fechado{background:rgba(255,107,107,.15);color:#ff8a8a}
+@keyframes piscar{50%{opacity:.3}}
+.mapa{border-radius:14px;overflow:hidden;border:1px solid var(--linha);min-height:300px;background:#1a1a1a}
+.mapa iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
+@media (min-width:900px){.local .wrap{grid-template-columns:1fr 1.2fr;align-items:stretch}}
+
+/* Rodapé */
+footer{margin-top:56px;background:rgba(8,8,8,.75);border-top:1px solid var(--linha);color:var(--cinza);font-size:.86rem;text-align:center}
+.rodape-grade{padding:34px 16px 26px}
+.rodape-grade h4{color:var(--laranja);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;margin:0 0 10px}
+.rodape-grade ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;justify-items:center}
+.copy{border-top:1px solid var(--linha);padding:14px 16px;font-size:.75rem;color:var(--cinza-2)}
+
+/* Carrinho */
+.fundo-escuro{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.fundo-escuro.aberto{opacity:1;pointer-events:auto}
+aside.carrinho{position:fixed;top:0;right:0;height:100%;height:100dvh;width:min(400px,100%);background:#131313;z-index:50;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s;visibility:hidden;border-left:1px solid var(--linha)}
+aside.carrinho.aberto{transform:none;visibility:visible;box-shadow:-14px 0 40px rgba(0,0,0,.6)}
+@media (min-width:760px){aside.carrinho{top:12px;right:12px;height:calc(100% - 24px);height:calc(100dvh - 24px);border:1px solid var(--linha);border-radius:16px;overflow:hidden}}
+.car-topo{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--linha)}
+.car-topo h2{display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;text-transform:none}
+.car-topo h2 svg{width:22px;height:22px;color:var(--laranja)}
+.fechar{background:var(--painel-2);border:0;color:#fff;width:36px;height:36px;border-radius:50%;font-size:1.05rem}
+.fechar:hover{background:var(--laranja)}
+.car-itens{flex:1;overflow-y:auto;padding:6px 18px 12px}
+.vazio{text-align:center;color:var(--cinza);padding:40px 10px}
+.vazio .e{font-size:2.8rem}
+.item{display:grid;grid-template-columns:54px 1fr auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linha)}
+.item .mini{grid-row:span 2;width:54px;height:54px;border-radius:10px;overflow:hidden;background:#fff}
+.item .mini img{width:100%;height:100%;object-fit:cover}
+.item .mini.bebida img{object-fit:contain;padding:6px}
+.item .nome{font-weight:700;font-size:.88rem}
+.item .unit{color:var(--cinza-2);font-size:.76rem}
+.item .sub{font-weight:800;color:var(--laranja);text-align:right;font-size:.9rem}
+.item .linha-qtd{grid-column:2 / 4;display:flex;align-items:center;justify-content:space-between}
+.qtd{display:flex;align-items:center;border:1px solid var(--linha);border-radius:8px;overflow:hidden}
+.qtd button{width:30px;height:28px;border:0;background:transparent;color:#fff;font-weight:700}
+.qtd button:hover{background:var(--laranja)}
+.qtd span{min-width:28px;text-align:center;font-weight:700;font-size:.85rem}
+.remover{background:none;border:0;color:var(--cinza-2);padding:4px;display:grid;place-items:center}
+.remover:hover{color:#ff7b7b}
+.remover svg{width:18px;height:18px}
+
+.form{display:grid;gap:10px;padding:16px 0 4px}
+.form label{display:grid;gap:4px;font-size:.78rem;font-weight:600;color:var(--cinza)}
+.form input,.form select,.form textarea{font:inherit;font-size:.9rem;padding:10px 12px;border:1.5px solid var(--linha);border-radius:10px;color:#fff;background:var(--painel-2)}
+.form input::placeholder,.form textarea::placeholder{color:#6f6f6f}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--laranja)}
+.form textarea{resize:vertical;min-height:56px}
+.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opcoes label{display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--linha);border-radius:10px;padding:10px;color:#fff;cursor:pointer;font-size:.85rem}
+.opcoes input{accent-color:var(--laranja)}
+.opcoes label:has(input:checked){border-color:var(--laranja);background:var(--laranja-suave)}
+.erro{color:#ff7b7b;font-size:.82rem;font-weight:600;min-height:1em;margin:0}
+
+.car-rodape{border-top:1px solid var(--linha);padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px))}
+.linha-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.linha-total span{color:var(--cinza);font-weight:700}
+.linha-total strong{font-size:1.5rem;font-weight:900;font-style:italic}
+.enviar{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--laranja);color:#fff;border:0;border-radius:999px;padding:14px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.88rem;transition:background .2s}
+.enviar:hover{background:var(--laranja-esc)}
+.enviar:disabled{background:#333;color:#888;cursor:not-allowed}
+
+/* Barra flutuante no celular */
+.barra-car{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:none;align-items:center;justify-content:space-between;background:var(--laranja);color:#fff;border:0;border-radius:999px;padding:14px 22px;font-weight:800;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.barra-car.mostrar{display:flex}
+@media (min-width:760px){.barra-car.mostrar{display:none}}
+
+.toast{position:fixed;left:50%;top:90px;transform:translate(-50%,-20px);background:#111;color:#fff;border:1px solid var(--laranja);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.85rem;opacity:0;pointer-events:none;transition:.25s;z-index:35;white-space:nowrap}
+.toast.ver{opacity:1;transform:translate(-50%,0)}
+
+/* Entrada animada ao rolar */
+.js .revelar{opacity:0;transform:translateY(46px) scale(.94) rotate(var(--r0,0deg));transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1.15);transition-delay:var(--d,0s)}
+.js .revelar.visivel{opacity:1;transform:none}
+.js .card.revelar.visivel:hover{transform:translateY(-6px)}
+
+/* Celular: cards menores */
+@media (max-width:520px){
+  .setas{display:none}
+  .trilho{gap:12px}
+  .card{flex-basis:40%;min-width:140px;border-radius:12px}
+  .card .foto{height:108px}
+  .card.bebida .foto{height:84px}
+  .card.bebida .foto img{padding:10px 14px}
+  .card .corpo{padding:10px 10px 12px;gap:4px}
+  .card h3{font-size:.82rem}
+  .card .desc{flex:0 0 auto;font-size:.7rem;line-height:1.35;max-height:calc(1.35em * 3);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .card .rodape{margin-top:auto;padding-top:6px}
+  .preco{font-size:1rem}
+  .add{padding:7px 9px;font-size:.64rem}
+  .preco{font-size:.95rem}
+  .slide .btn{padding:11px 16px;font-size:.74rem}
+  .slide .acoes{gap:8px}
+  .marca img{height:52px}
+  body.tem-itens{padding-bottom:84px}
+  .icone span{width:48px;height:48px;font-size:1.3rem}
+  .intro .script{display:none}
+  .cardapio-grade{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .revelar{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="fumaca" aria-hidden="true">
+  <video autoplay muted loop playsinline preload="auto" poster="img/fumaca.jpg">
+    <source src="img/fumaca.webm" type="video/webm">
+    <source src="img/fumaca.mp4" type="video/mp4">
+  </video>
+</div>
+
+<div class="topinfo">
+  <div class="wrap">
+    <span class="end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>R. Antônio Marciano de Ávila, 1523 - Santa Mônica, Uberlândia</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="horario-txt">Das 18:30 às 23:30</span><span class="status status-js" hidden></span></span>
+    <span class="ent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Entrega e retirada</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap topo">
+    <a class="marca" href="#inicio" aria-label="Monstro Burguer — início">
+      <img src="img/logo.webp" alt="Monstro Burguer" width="60" height="60">
+    </a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#inicio" class="ativo">Início</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#bebidas">Bebidas</a>
+      <a href="#combo">Combo</a>
+      <a href="#historia">Nossa história</a>
+      <a href="#local">Local</a>
+    </nav>
+    <div class="topo-acoes">
+      <button class="btn-cart" id="abrirCarrinho" aria-controls="carrinho" aria-expanded="false" aria-label="Abrir carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1.5 1.5 0 0 0 1.5 1.1h8.9a1.5 1.5 0 0 0 1.4-1.1L22 7H6"/></svg>
+        <span class="badge" id="badge">0</span>
+      </button>
+      <a class="btn btn-laranja" href="#cardapio">Peça agora
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio" aria-roledescription="carrossel" aria-label="Destaques do Monstro Burguer">
+    <div class="hero-bg" aria-hidden="true"><img class="desfoque" src="img/hero-explosao.jpg" alt=""><div class="kb"><img id="heroBg" src="img/hero-explosao.jpg" alt="" width="996" height="1052" fetchpriority="high"></div></div>
+    <div class="gergelim" id="gergelim" aria-hidden="true"></div>
+    <div class="slides" id="slides">
+      <div class="slide ativo" aria-roledescription="slide" aria-label="1 de 3">
+        <div class="texto">
+          <span class="olho">Hambúrgueres artesanais</span>
+          <h1>Sabor monstro.<em>Sem atalhos.</em></h1>
+          <p>Hambúrgueres caprichados, feitos na hora com ingredientes selecionados. Fome de verdade pede Monstro Burguer.</p>
+          <div class="acoes">
+            <a class="btn btn-laranja" href="#cardapio">Peça agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-contorno" href="#cardapio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Ver cardápio</a>
+          </div>
+        </div>
+      </div>
+      <div class="slide" aria-roledescription="slide" aria-label="2 de 3">
+        <div class="texto">
+          <span class="olho">O queridinho da casa</span>
+          <div class="h1" role="heading" aria-level="2">Monstro<em>Máximo.</em></div>
+          <p>Dois hambúrgueres smash, cheddar, bacon e maionese da casa. Por R$ 35,00.</p>
+          <div class="acoes">
+            <button class="btn btn-laranja add-hero" data-id="l2" data-rotulo="Adicionar ao carrinho">Adicionar ao carrinho</button>
+            <a class="btn btn-contorno" href="#cardapio">Ver cardápio</a>
+          </div>
+        </div>
+        <div class="foto"><img src="img/gordao-grandao.jpg" alt="Monstro Máximo" loading="lazy"></div>
+      </div>
+      <div class="slide" aria-roledescription="slide" aria-label="3 de 3">
+        <div class="texto">
+          <span class="olho">Pra dividir com a galera</span>
+          <div class="h1" role="heading" aria-level="2">Combo<em>Monstro.</em></div>
+          <p>4 lanches com cheddar + porção de batata frita. Tudo isso por R$ 55,00.</p>
+          <div class="acoes">
+            <button class="btn btn-laranja add-hero" data-id="c1" data-rotulo="Adicionar ao carrinho">Adicionar ao carrinho</button>
+            <a class="btn btn-contorno" href="#combo">Ver combo</a>
+          </div>
+        </div>
+        <div class="foto"><img src="img/combo.jpg" alt="Combo Monstro" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="hero-nav">
+      <span class="contador"><b id="slideAtual">01</b> / 03</span>
+      <div class="progresso" id="progresso">
+        <button aria-label="Ir para o destaque 1" class="ativo"></button>
+        <button aria-label="Ir para o destaque 2"></button>
+        <button aria-label="Ir para o destaque 3"></button>
+      </div>
+      <div class="setas-hero">
+        <button class="seta-hero" id="slideAnt" aria-label="Destaque anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="seta-hero" id="slideProx" aria-label="Próximo destaque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="destaques" aria-label="Diferenciais">
+    <div class="wrap">
+      <div class="destaque">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18M15 3l-3 18"/></svg>
+        <div><h3>Qualidade de verdade</h3><p>Ingredientes selecionados</p></div>
+      </div>
+      <div class="destaque">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-5 5-5 8-1-1-2-2-2-4-2 2-2 5-2 8 0 4 3 7 7 7z"/></svg>
+        <div><h3>Feito na chapa</h3><p>Montado na hora</p></div>
+      </div>
+      <div class="destaque">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.7z"/></svg>
+        <div><h3>Sabor monstro</h3><p>Pra quem chega com fome</p></div>
+      </div>
+      <div class="destaque">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h4l3-7h4l1 7M13 10l-2-4H8"/></svg>
+        <div><h3>Entrega ou retirada</h3><p>Pedido pelo WhatsApp</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="faixa" aria-hidden="true"><div id="faixaTexto"></div></div>
+
+  <section class="bloco" id="cardapio">
+    <div class="wrap cardapio-grade">
+      <div class="intro">
+        <span class="olho">Nosso cardápio</span>
+        <h2 class="titulo">Burgers que<br><em>fazem a diferença</em></h2>
+        <p>Do clássico ao mais monstruoso, cada lanche é montado na hora, com capricho.</p>
+        <div class="linha-acoes">
+          <a class="btn btn-contorno-laranja" href="#bebidas">Ver bebidas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <span class="script">Monstro Burguer</span>
+        </div>
+      </div>
+      <div class="trilho" id="trilhoLanches"></div>
+    </div>
+  </section>
+
+  <section class="bloco" id="bebidas">
+    <div class="wrap">
+      <div class="sec-topo">
+        <div>
+          <span class="olho">Pra acompanhar</span>
+          <h2 class="titulo">Bebidas <em>geladas</em></h2>
+        </div>
+        <div class="setas">
+          <button class="seta" data-alvo="trilhoBebidas" data-dir="-1" aria-label="Bebidas anteriores">‹</button>
+          <button class="seta" data-alvo="trilhoBebidas" data-dir="1" aria-label="Próximas bebidas">›</button>
+        </div>
+      </div>
+      <div class="trilho" id="trilhoBebidas"></div>
+    </div>
+  </section>
+
+  <div class="wrap trio">
+    <section class="painel historia" id="historia">
+      <div class="texto">
+        <span class="olho">Nossa história</span>
+        <h2 class="titulo">Uma paixão<br><em>por burgers</em></h2>
+        <p>O Monstro Burguer nasceu de uma ideia simples: fazer hambúrguer de verdade, com ingredientes selecionados e muito sabor. Cada lanche é montado na hora, pra quem chega com fome.</p>
+        <a class="btn btn-contorno-laranja" href="#cardapio">Ver cardápio</a>
+      </div>
+      <div class="foto"><img src="img/gordao-grandao-super.jpg" alt="Super Monstro" loading="lazy"></div>
+    </section>
+
+    <section class="painel ingredientes">
+      <span class="olho">Ingredientes de qualidade</span>
+      <h2 class="titulo">Fresco. Caprichado. <em>Monstro.</em></h2>
+      <p>Usamos ingredientes selecionados em cada lanche, do pão ao último pedaço de bacon.</p>
+      <div class="icones">
+        <div class="icone"><span aria-hidden="true">🥩</span><small>Carne selecionada</small></div>
+        <div class="icone"><span aria-hidden="true">🥬</span><small>Salada fresca</small></div>
+        <div class="icone"><span aria-hidden="true">🍔</span><small>Pão macio</small></div>
+        <div class="icone"><span aria-hidden="true">🧀</span><small>Muito queijo</small></div>
+      </div>
+    </section>
+
+    <section class="painel promo" id="combo"></section>
+  </div>
+
+  <section class="bloco local" id="local">
+    <div class="wrap">
+      <div>
+        <div class="sec-topo">
+          <div>
+            <span class="olho">Venha nos visitar</span>
+            <h2 class="titulo">Onde <em>estamos</em></h2>
+          </div>
+        </div>
+        <div class="info-lista">
+          <div class="info revelar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <div>
+              <h3>Endereço</h3>
+              <p>R. Antônio Marciano de Ávila, 1523 - Santa Mônica<br>Uberlândia - MG, 38408-244</p>
+              <a class="btn btn-laranja" id="linkRota" href="#" target="_blank" rel="noopener">Como chegar</a>
+            </div>
+          </div>
+          <div class="info revelar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <div>
+              <h3>Horário <span class="status status-js" hidden></span></h3>
+              <p class="horario-txt">Das 18:30 às 23:30</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mapa revelar">
+        <iframe id="mapa" title="Mapa: Monstro Burguer em Uberlândia - MG" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap rodape-grade">
+    <h4>Contato</h4>
+    <ul>
+      <li>R. Antônio Marciano de Ávila, 1523 - Santa Mônica, Uberlândia - MG, 38408-244</li>
+      <li class="horario-txt">Das 18:30 às 23:30</li>
+    </ul>
+  </div>
+  <div class="copy">© <span id="ano"></span> Monstro Burguer. Todos os direitos reservados.</div>
+</footer>
+
+<button class="barra-car" id="barraCarrinho">
+  <span>🛒 Ver carrinho (<span id="barraQtd">0</span>)</span>
+  <span id="barraTotal">R$ 0,00</span>
+</button>
+
+<div class="fundo-escuro" id="fundo"></div>
+
+<aside class="carrinho" id="carrinho" aria-label="Carrinho de compras" aria-hidden="true">
+  <div class="car-topo">
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1.5 1.5 0 0 0 1.5 1.1h8.9a1.5 1.5 0 0 0 1.4-1.1L22 7H6"/></svg><span>Seu carrinho (<span id="carQtd">0</span>)</span></h2>
+    <button class="fechar" id="fecharCarrinho" aria-label="Fechar carrinho">✕</button>
+  </div>
+  <div class="car-itens">
+    <div id="listaItens"></div>
+    <form class="form" id="formPedido" hidden>
+      <label>Seu nome
+        <input type="text" id="nome" autocomplete="name" placeholder="Como podemos te chamar?">
+      </label>
+      <div class="opcoes" role="radiogroup" aria-label="Tipo de pedido">
+        <label><input type="radio" name="tipo" value="Retirada"> Retirada</label>
+        <label><input type="radio" name="tipo" value="Entrega" checked> Entrega</label>
+      </div>
+      <label id="campoEndereco">Endereço de entrega
+        <input type="text" id="endereco" autocomplete="street-address" placeholder="Rua, número, bairro">
+      </label>
+      <label>Forma de pagamento
+        <select id="pagamento">
+          <option>Pix</option>
+          <option>Dinheiro</option>
+          <option>Cartão de crédito</option>
+          <option>Cartão de débito</option>
+        </select>
+      </label>
+      <label id="campoTroco" hidden>Troco para quanto?
+        <input type="text" id="troco" inputmode="decimal" placeholder="Ex.: 50,00">
+      </label>
+      <label>Observações
+        <textarea id="obs" placeholder="Ex.: sem cebola, ponto da carne..."></textarea>
+      </label>
+      <p class="erro" id="erro" role="alert"></p>
+    </form>
+  </div>
+  <div class="car-rodape">
+    <div class="linha-total"><span>Subtotal</span><strong id="total">R$ 0,00</strong></div>
+    <button class="enviar" id="enviar" disabled>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>
+      Finalizar pelo WhatsApp
+    </button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO — edite aqui
+   ---------------------------------------------------------------------
+   WHATSAPP: número com DDI + DDD, só dígitos. Ex.: "5534999998888"
+             Vazio: o WhatsApp abre e o cliente escolhe o contato.
+   COMBOS / LANCHES / BEBIDAS: troque nome, descrição e preço.
+             "img": caminho da foto (ex.: "img/x.jpg").
+             O primeiro combo aparece no painel laranja.
+   ===================================================================== */
+const WHATSAPP = "";
+
+/* Horário de funcionamento (24h). DIAS_FECHADOS: 0 = domingo ... 6 = sábado. Ex.: [1] fecha às segundas. */
+const ABRE = "18:30", FECHA = "23:30";
+const DIAS_FECHADOS = [];
+const ENDERECO = "R. Antônio Marciano de Ávila, 1523 - Santa Mônica, Uberlândia - MG, 38408-244";
+
+const COMBOS = [
+  { id:"c1", nome:"Combo Monstro", desc:"4 lanches com cheddar + porção de batata frita. Ideal pra dividir com a galera.", preco:55.00, img:"img/combo.jpg" }
+];
+
+const LANCHES = [
+  { id:"l1", nome:"Monstro Burguer", desc:"Dois hambúrgueres, cheddar, bacon, picles, cebola roxa, tomate e alface.", preco:30.00, img:"img/gordao-bruto.jpg" },
+  { id:"l2", nome:"Monstro Máximo", desc:"Dois hambúrgueres smash, cheddar, bacon e maionese da casa.", preco:35.00, img:"img/gordao-grandao.jpg" },
+  { id:"l3", nome:"Super Monstro", desc:"Três hambúrgueres, cheddar, molho branco, bacon e cebola caramelizada.", preco:40.00, img:"img/gordao-grandao-super.jpg" }
+];
+
+const BEBIDAS = [
+  { id:"b1", nome:"Coca-Cola Lata", desc:"350 ml", preco:7.00, img:"img/coca-cola.webp" },
+  { id:"b2", nome:"Pepsi Lata", desc:"350 ml", preco:7.00, img:"img/pepsi.webp" },
+  { id:"b3", nome:"Guaraná Lata", desc:"350 ml", preco:7.00, img:"img/guarana.webp" },
+  { id:"b4", nome:"Guaraná 2 L", desc:"Garrafa de 2 litros", preco:10.00, img:"img/guarana.webp" }
+];
+/* ===================================================================== */
+
+const TODOS = Object.fromEntries([...COMBOS, ...LANCHES, ...BEBIDAS].map(p => [p.id, p]));
+const EH_BEBIDA = new Set(BEBIDAS.map(p => p.id));
+const brl = v => v.toLocaleString("pt-BR", { style:"currency", currency:"BRL" });
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let carrinho = {};
+try { carrinho = JSON.parse(localStorage.getItem("gordao-carrinho")) || {}; } catch (e) { carrinho = {}; }
+for (const id in carrinho) if (!TODOS[id]) delete carrinho[id];
+const salvar = () => { try { localStorage.setItem("gordao-carrinho", JSON.stringify(carrinho)); } catch (e) {} };
+
+const fotoHTML = p => p.img
+  ? `<img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy">`
+  : `<span aria-hidden="true">${p.emoji || "🍔"}</span>`;
+
+function cardHTML(p, extra) {
+  return `<article class="card ${extra || ""}">
+    <div class="foto">${fotoHTML(p)}</div>
+    <div class="corpo">
+      <h3>${esc(p.nome)}</h3>
+      <p class="desc">${esc(p.desc || "")}</p>
+      <div class="rodape">
+        <span class="preco">${brl(p.preco)}</span>
+        <button class="add" data-id="${p.id}" data-rotulo="ADD +" aria-label="Adicionar ${esc(p.nome)} ao carrinho">ADD +</button>
+      </div>
+    </div>
+  </article>`;
+}
+function comboHTML(p) {
+  return `<div class="texto">
+      <span class="olho">Oferta da casa</span>
+      <h2 class="titulo">Peça o<br><em>${esc(p.nome)}!</em></h2>
+      <p>${esc(p.desc || "")}</p>
+      <div class="preco-combo"><small>Por apenas</small>${brl(p.preco)}</div>
+      <button class="btn add-combo" data-id="${p.id}" data-rotulo="Adicionar ao carrinho">Adicionar ao carrinho</button>
+    </div>
+    <div class="foto">${fotoHTML(p)}</div>`;
+}
+if (COMBOS.length) $("combo").innerHTML = comboHTML(COMBOS[0]); else $("combo").hidden = true;
+$("trilhoLanches").innerHTML = LANCHES.map(p => cardHTML(p)).join("");
+$("trilhoBebidas").innerHTML = BEBIDAS.map(p => cardHTML(p, "bebida")).join("");
+$("ano").textContent = new Date().getFullYear();
+
+/* Endereço, mapa, horário e "aberto agora" */
+$("linkRota").href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ENDERECO)}`;
+$("mapa").src = `https://maps.google.com/maps?q=${encodeURIComponent(ENDERECO)}&z=16&output=embed`;
+document.querySelectorAll(".horario-txt").forEach(el => el.textContent = `Das ${ABRE} às ${FECHA}`);
+function atualizarStatus() {
+  // Usa o horário de Brasília, mesmo que o celular do cliente esteja em outro fuso.
+  const agora = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+  const min = agora.getHours() * 60 + agora.getMinutes();
+  const m = t => { const [h, mm] = t.split(":").map(Number); return h * 60 + mm; };
+  const a = m(ABRE), f = m(FECHA);
+  const noHorario = a < f ? (min >= a && min < f) : (min >= a || min < f);
+  const aberto = noHorario && !DIAS_FECHADOS.includes(agora.getDay());
+  document.querySelectorAll(".status-js").forEach(st => {
+    st.hidden = false; st.className = "status status-js " + (aberto ? "aberto" : "fechado");
+    st.textContent = aberto ? "Aberto agora" : "Fechado agora";
+  });
+}
+atualizarStatus(); setInterval(atualizarStatus, 60000);
+
+document.querySelectorAll(".seta").forEach(b => b.addEventListener("click", () => {
+  const t = $(b.dataset.alvo);
+  t.scrollBy({ left: Number(b.dataset.dir) * t.clientWidth * 0.8, behavior: "smooth" });
+}));
+
+/* Destaca o link do menu da seção visível */
+const links = [...document.querySelectorAll("nav.menu a")];
+const secoes = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+if ("IntersectionObserver" in window) {
+  const obs = new IntersectionObserver(ents => ents.forEach(en => {
+    if (!en.isIntersecting) return;
+    links.forEach(a => a.classList.toggle("ativo", a.getAttribute("href") === "#" + en.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  secoes.forEach(s => obs.observe(s));
+}
+
+/* ===================== Carrossel do topo ===================== */
+const slides = [...document.querySelectorAll(".slide")];
+const pontos = [...document.querySelectorAll("#progresso button")];
+const TEMPO = 6000;
+let atual = 0, timer = null, pausado = false;
+function irPara(i) {
+  atual = (i + slides.length) % slides.length;
+  slides.forEach((s, k) => { s.classList.toggle("ativo", k === atual); s.setAttribute("aria-hidden", k !== atual); });
+  pontos.forEach((p, k) => { p.classList.remove("ativo"); if (k === atual) { void p.offsetWidth; p.classList.add("ativo"); } });
+  $("slideAtual").textContent = String(atual + 1).padStart(2, "0");
+  $("inicio").dataset.slide = atual;
+  reiniciar();
+}
+function reiniciar() {
+  clearTimeout(timer);
+  if (!semMovimento && !pausado) timer = setTimeout(() => irPara(atual + 1), TEMPO);
+}
+$("progresso").style.setProperty("--tempo", TEMPO + "ms");
+if (semMovimento) $("progresso").classList.add("pausado");
+$("slideAnt").addEventListener("click", () => irPara(atual - 1));
+$("slideProx").addEventListener("click", () => irPara(atual + 1));
+pontos.forEach((p, k) => p.addEventListener("click", () => irPara(k)));
+const hero = $("inicio");
+hero.addEventListener("mouseenter", () => { pausado = true; clearTimeout(timer); $("progresso").classList.add("pausado"); });
+hero.addEventListener("mouseleave", () => { pausado = false; $("progresso").classList.remove("pausado"); irPara(atual); });
+let toqueX = null;
+hero.addEventListener("touchstart", e => { toqueX = e.touches[0].clientX; }, { passive: true });
+hero.addEventListener("touchend", e => {
+  if (toqueX === null) return;
+  const dx = e.changedTouches[0].clientX - toqueX; toqueX = null;
+  if (Math.abs(dx) > 50) irPara(atual + (dx < 0 ? 1 : -1));
+});
+irPara(0);
+
+/* ===================== Carrinho ===================== */
+let toastT;
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("ver");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("ver"), 1600);
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".add, .add-combo, .add-hero"); if (!b) return;
+  const id = b.dataset.id;
+  carrinho[id] = (carrinho[id] || 0) + 1;
+  salvar(); render();
+  b.classList.add("ok"); b.textContent = b.classList.contains("add") ? "✓" : "✓ Adicionado";
+  setTimeout(() => { b.classList.remove("ok"); b.textContent = b.dataset.rotulo; }, 900);
+  const bd = $("badge"); bd.classList.remove("pulse"); void bd.offsetWidth; bd.classList.add("pulse");
+  toast(`${TODOS[id].nome} adicionado ao carrinho`);
+});
+
+function totais() {
+  let qtd = 0, total = 0;
+  for (const id in carrinho) { qtd += carrinho[id]; total += carrinho[id] * TODOS[id].preco; }
+  return { qtd, total };
+}
+
+const lixeira = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>`;
+function render() {
+  const { qtd, total } = totais();
+  $("badge").textContent = qtd;
+  $("carQtd").textContent = qtd;
+  $("barraQtd").textContent = qtd;
+  $("barraTotal").textContent = brl(total);
+  $("total").textContent = brl(total);
+  $("barraCarrinho").classList.toggle("mostrar", qtd > 0);
+  document.body.classList.toggle("tem-itens", qtd > 0);
+  $("enviar").disabled = qtd === 0;
+  $("formPedido").hidden = qtd === 0;
+
+  const ids = Object.keys(carrinho);
+  $("listaItens").innerHTML = ids.length === 0
+    ? `<div class="vazio"><div class="e">🛒</div><p>Seu carrinho está vazio.<br>Adicione lanches e bebidas!</p></div>`
+    : ids.map(id => {
+        const p = TODOS[id], q = carrinho[id];
+        return `<div class="item">
+          <div class="mini ${EH_BEBIDA.has(id) ? "bebida" : ""}">${p.img ? `<img src="${esc(p.img)}" alt="">` : ""}</div>
+          <div><div class="nome">${esc(p.nome)}</div><div class="unit">${brl(p.preco)} cada</div></div>
+          <div class="sub">${brl(p.preco * q)}</div>
+          <div class="linha-qtd">
+            <div class="qtd">
+              <button data-acao="menos" data-id="${id}" aria-label="Diminuir ${esc(p.nome)}">−</button>
+              <span>${q}</span>
+              <button data-acao="mais" data-id="${id}" aria-label="Aumentar ${esc(p.nome)}">+</button>
+            </div>
+            <button class="remover" data-acao="rem" data-id="${id}" aria-label="Remover ${esc(p.nome)}">${lixeira}</button>
+          </div>
+        </div>`;
+      }).join("");
+}
+
+$("listaItens").addEventListener("click", e => {
+  const b = e.target.closest("button[data-acao]"); if (!b) return;
+  const id = b.dataset.id;
+  if (b.dataset.acao === "mais") carrinho[id]++;
+  if (b.dataset.acao === "menos") carrinho[id]--;
+  if (b.dataset.acao === "rem" || carrinho[id] <= 0) delete carrinho[id];
+  salvar(); render();
+});
+
+function abrir() {
+  $("carrinho").classList.add("aberto"); $("fundo").classList.add("aberto");
+  $("carrinho").setAttribute("aria-hidden", "false"); $("abrirCarrinho").setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden"; $("fecharCarrinho").focus();
+}
+function fechar() {
+  $("carrinho").classList.remove("aberto"); $("fundo").classList.remove("aberto");
+  $("carrinho").setAttribute("aria-hidden", "true"); $("abrirCarrinho").setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+}
+$("abrirCarrinho").addEventListener("click", abrir);
+$("barraCarrinho").addEventListener("click", abrir);
+document.querySelectorAll("[data-abrir-carrinho]").forEach(b => b.addEventListener("click", abrir));
+$("fecharCarrinho").addEventListener("click", fechar);
+$("fundo").addEventListener("click", fechar);
+document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+
+function atualizarCampos() {
+  const entrega = document.querySelector('input[name="tipo"]:checked').value === "Entrega";
+  $("campoEndereco").hidden = !entrega;
+  $("campoTroco").hidden = $("pagamento").value !== "Dinheiro";
+}
+document.querySelectorAll('input[name="tipo"]').forEach(r => r.addEventListener("change", atualizarCampos));
+$("pagamento").addEventListener("change", atualizarCampos);
+atualizarCampos();
+
+/* Enviar pelo WhatsApp */
+$("enviar").addEventListener("click", () => {
+  const nome = $("nome").value.trim();
+  const tipo = document.querySelector('input[name="tipo"]:checked').value;
+  const endereco = $("endereco").value.trim();
+  const pag = $("pagamento").value;
+  const troco = $("troco").value.trim();
+  const obs = $("obs").value.trim();
+
+  $("erro").textContent = "";
+  if (!nome) { $("erro").textContent = "Informe seu nome."; $("nome").focus(); return; }
+  if (tipo === "Entrega" && !endereco) { $("erro").textContent = "Informe o endereço de entrega."; $("endereco").focus(); return; }
+
+  const { total } = totais();
+  const linhas = ["*Pedido — Monstro Burguer*", ""];
+  for (const id in carrinho) {
+    const p = TODOS[id], q = carrinho[id];
+    linhas.push(`${q}x ${p.nome} — ${brl(p.preco * q)}`);
+  }
+  linhas.push("", `*Total: ${brl(total)}*`, "");
+  linhas.push(`Nome: ${nome}`);
+  linhas.push(`Tipo: ${tipo}`);
+  if (tipo === "Entrega") linhas.push(`Endereço: ${endereco}`);
+  linhas.push(`Pagamento: ${pag}${pag === "Dinheiro" && troco ? ` (troco para R$ ${troco})` : ""}`);
+  if (obs) linhas.push(`Obs.: ${obs}`);
+
+  const texto = encodeURIComponent(linhas.join("\n"));
+  const numero = WHATSAPP.replace(/\D/g, "");
+  const url = numero ? `https://wa.me/${numero}?text=${texto}` : `https://wa.me/?text=${texto}`;
+  // No celular, abre o app do WhatsApp na mesma aba (pop-ups costumam ser bloqueados).
+  // No computador, tenta uma nova aba e, se for bloqueada, abre na mesma.
+  const celular = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  if (celular) { window.location.href = url; return; }
+  const w = window.open(url, "_blank");
+  if (w) w.opener = null; else window.location.href = url;
+});
+
+/* ===================== Movimento ===================== */
+$("faixaTexto").innerHTML = Array(12).fill("<span>Monstro Burguer</span><span>Feito na hora</span><span>Sabor monstro</span>").join("");
+
+/* Faíscas subindo no topo */
+$("gergelim").innerHTML = Array.from({ length: innerWidth < 600 ? 22 : 40 }, () => {
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  return `<i style="--x:${rnd(0, 100).toFixed(1)}%;--t:${rnd(2, 5).toFixed(1)}px;--dx:${rnd(-80, 80) | 0}px;--alt:${rnd(40, 95) | 0}vh;--dur:${rnd(4, 9).toFixed(1)}s;--del:${-rnd(0, 9).toFixed(1)}s"></i>`;
+}).join("");
+
+/* Fundo do topo acompanha o mouse (computador) */
+const heroBg = $("heroBg");
+if (!semMovimento && matchMedia("(pointer: fine)").matches) {
+  $("inicio").addEventListener("mousemove", e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    heroBg.style.setProperty("--mx", (x * -28) + "px");
+    heroBg.style.setProperty("--my", (y * -20) + "px");
+  });
+}
+
+/* Entrada dos elementos ao aparecer na tela */
+document.querySelectorAll(".sec-topo, .intro, .destaque, .painel").forEach(el => el.classList.add("revelar"));
+document.querySelectorAll(".trilho").forEach(t => [...t.children].forEach((c, i) => {
+  c.classList.add("revelar"); c.style.setProperty("--d", (i * 0.09) + "s"); c.style.setProperty("--r0", (i % 2 ? 3 : -3) + "deg");
+}));
+document.querySelectorAll(".destaque, .painel").forEach((c, i) => c.style.setProperty("--d", ((i % 4) * 0.1) + "s"));
+if (!semMovimento && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(ents => ents.forEach(en => {
+    if (en.isIntersecting) { const el = en.target; el.classList.add("visivel"); io.unobserve(el); setTimeout(() => el.style.setProperty("--d", "0s"), 1600); }
+  }), { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".revelar").forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll(".revelar").forEach(el => el.classList.add("visivel"));
+}
+
+/* Produtos que se mexem conforme a rolagem */
+const heroImgs = [...document.querySelectorAll(".slide .foto img")];
+const fotos = [...document.querySelectorAll(".card .foto img")];
+const painelImgs = [...document.querySelectorAll(".historia .foto img, .promo .foto img")];
+let pendente = false;
+function mover() {
+  pendente = false;
+  const vh = innerHeight, y = scrollY;
+  if (y < vh * 1.2) {
+    heroImgs.forEach(img => {
+      img.style.setProperty("--py", (y * 0.22) + "px");
+      img.style.setProperty("--rot", (y * -0.04) + "deg");
+      img.style.setProperty("--sc", 1 + Math.min(y, 700) * 0.0005);
+    });
+    $("gergelim").style.setProperty("--sy", y);
+    heroBg.style.setProperty("--py", (y * 0.35) + "px");
+    heroBg.style.setProperty("--sc", 1.04 + Math.min(y, 800) * 0.0003);
+  }
+  $("faixaTexto").style.setProperty("--fx", (-y * 0.45) + "px");
+  fotos.forEach((img, i) => {
+    const r = img.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) return;
+    const p = ((r.top + r.height / 2) / vh - 0.5) * 2;   // -1 (topo) a 1 (base)
+    img.style.setProperty("--py", (p * 14) + "px");
+    img.style.setProperty("--rot", (p * (i % 2 ? 4 : -4)) + "deg");
+  });
+  painelImgs.forEach((img, i) => {
+    const r = img.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) return;
+    const p = ((r.top + r.height / 2) / vh - 0.5) * 2;
+    img.style.setProperty("--rot", (p * (i ? -7 : 2)) + "deg");
+    img.style.setProperty("--sc", 1.18 - Math.abs(p) * 0.04);
+  });
+}
+if (!semMovimento) {
+  const pedir = () => { if (!pendente) { pendente = true; requestAnimationFrame(mover); } };
+  addEventListener("scroll", pedir, { passive: true });
+  addEventListener("resize", pedir);
+  document.querySelectorAll(".trilho").forEach(t => t.addEventListener("scroll", pedir, { passive: true }));
+  mover();
+}
+
+render();
+</script>
+</body>
+</html>
