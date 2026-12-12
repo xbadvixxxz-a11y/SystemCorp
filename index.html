@@ -26,6 +26,18 @@ header img{height:56px;width:auto;display:block}
 .kicker{display:block;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
 .sub{color:var(--mut);font-size:1.05rem;max-width:56ch;margin:0}
 
+/* ===== Amostras: sites que já criamos ===== */
+.samples{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px}
+@media(min-width:900px){.samples{grid-template-columns:repeat(4,1fr);gap:24px}}
+.sample{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--fg);background:var(--bg);transition:transform .2s,box-shadow .2s}
+.sample:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(0,0,0,.35)}
+.sample img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;background:#111}
+.sample div{padding:14px 16px 16px}
+.sample small{display:block;color:var(--mut);font-size:.8rem}
+.sample strong{display:block;font-size:1.05rem;margin:2px 0 8px}
+.sample span{font-weight:800;font-size:.85rem}
+@media(max-width:480px){.samples{gap:12px}.sample div{padding:12px}.sample strong{font-size:.95rem}}
+
 /* ===== Perfil no sistema ===== */
 .sys{display:grid;gap:32px;align-items:start}
 @media(min-width:900px){.sys{grid-template-columns:1fr 420px;gap:56px}}
@@ -94,7 +106,7 @@ footer img{height:40px;display:block}
 .swipe{display:block;color:var(--mut);font-size:.8rem;letter-spacing:.08em;margin-top:8px}
 }
 @media(min-width:760px) and (max-width:899px){.plans{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.plan{transition:none;animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.plan,.sample{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -110,6 +122,7 @@ footer img{height:40px;display:block}
   <nav class="jump" aria-label="Escolha uma opção">
     <a href="#planos">Site próprio</a>
     <a href="#sistema">Perfil no sistema</a>
+    <a href="#amostras">Amostras</a>
   </nav>
 </div>
 
@@ -198,6 +211,30 @@ footer img{height:40px;display:block}
       <a class="btn" data-sistema-cta href="https://wa.me/5535992185770?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20SystemCorp%20e%20quero%20criar%20o%20perfil%20da%20minha%20empresa%20no%20sistema." target="_blank" rel="noopener">Criar meu perfil</a>
       <a class="login" data-sistema-login href="entrar" hidden>Já tenho conta: entrar</a>
     </div>
+  </div>
+</section>
+
+<section id="amostras">
+  <span class="kicker">Amostras</span>
+  <h2>Sites que já <b>criamos</b></h2>
+  <p class="sub">Toque em um projeto para ver o PDF completo.</p>
+  <div class="samples">
+    <a class="sample" href="amostras/monstro-burguer.pdf" target="_blank" rel="noopener">
+      <img src="amostras/capas/monstro-burguer.jpg" alt="Site Monstro Burguer" loading="lazy" width="800" height="600">
+      <div><small>Hamburgueria</small><strong>Monstro Burguer</strong><span>Ver PDF →</span></div>
+    </a>
+    <a class="sample" href="amostras/imperial-adega.pdf" target="_blank" rel="noopener">
+      <img src="amostras/capas/imperial-adega.jpg" alt="Site Imperial Adega" loading="lazy" width="800" height="600">
+      <div><small>Adega</small><strong>Imperial Adega</strong><span>Ver PDF →</span></div>
+    </a>
+    <a class="sample" href="amostras/palazzo-barber.pdf" target="_blank" rel="noopener">
+      <img src="amostras/capas/palazzo-barber.jpg" alt="Site Palazzo Barber" loading="lazy" width="800" height="600">
+      <div><small>Barbearia</small><strong>Palazzo Barber</strong><span>Ver PDF →</span></div>
+    </a>
+    <a class="sample" href="amostras/organic.pdf" target="_blank" rel="noopener">
+      <img src="amostras/capas/organic.jpg" alt="Site Organic" loading="lazy" width="800" height="600">
+      <div><small>Clínica de massagem</small><strong>Organic</strong><span>Ver PDF →</span></div>
+    </a>
   </div>
 </section>
 
