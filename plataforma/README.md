@@ -44,6 +44,20 @@ Tudo fica na pasta `data/` (fora do Git):
 
 O exemplo abaixo usa `seudominio.com.br`. Troque pelo domínio que você registrar.
 
+### Jeito fácil: instalador automático
+
+1. Contrate uma VPS com **Ubuntu 22.04 ou 24.04** (1 GB de memória já basta) e um domínio (no registro.br, por exemplo).
+2. Faça o passo **2. DNS** abaixo.
+3. Entre na VPS pelo terminal do painel da hospedagem (ou por SSH, como root) e cole, trocando pelo seu domínio:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/xbadvixxxz-a11y/SystemCorp/main/plataforma/instalar.sh | bash -s seudominio.com.br
+```
+
+Ele instala o Node.js e o Caddy, baixa o site do GitHub e deixa tudo rodando com HTTPS. Para atualizar depois de uma mudança no site, cole a mesma linha de novo; empresas, contas e fotos não são apagadas (ficam em `/var/lib/systemcorp`).
+
+Os passos 1, 3 e 4 abaixo são o que o instalador faz, para quem preferir fazer à mão.
+
 ### 1. Servidor
 
 Uma VPS com Linux (Hostinger VPS, Contabo, DigitalOcean etc.). Instale o Node.js 22 e o [Caddy](https://caddyserver.com/docs/install), que cuida do HTTPS sozinho.
