@@ -21,6 +21,9 @@ ${body}
 </html>`;
 }
 
+// Mensalidade do sistema para as empresas.
+const PLAN_PRICE = 'R$ 79,90';
+
 const brand = `<a class="brand" href="/"><span class="mark" aria-hidden="true"></span>SystemCorp</a>`;
 
 function topbar(user) {
@@ -40,13 +43,26 @@ function landing({ user }) {
   <section class="intro">
     <h1>A página da sua empresa, <b>pronta em minutos.</b></h1>
     <p class="lead">Cadastre sua empresa, coloque fotos, preços e contatos. Seus clientes fazem pedidos e agendamentos direto no seu WhatsApp.</p>
-    <div class="row"><a class="btn" href="/cadastro">Criar minha página</a><a class="btn ghost" href="/entrar">Já tenho conta</a></div>
+    <div class="row"><a class="btn" href="/cadastro">Criar minha página</a><a class="btn ghost" href="#plano">Ver preço</a></div>
     <ul class="chips">${kinds.map((k) => `<li>${k}</li>`).join('')}</ul>
   </section>
   <section class="features">
     <article><h3>Delivery</h3><p>Cardápio com fotos e preços. O cliente monta o pedido e envia pelo WhatsApp com endereço e forma de pagamento.</p></article>
     <article><h3>Agendamento</h3><p>Lista de serviços com preço e duração. O cliente escolhe dia e horário e manda o pedido de agendamento.</p></article>
     <article><h3>Endereço próprio</h3><p>Cada empresa ganha um endereço com o próprio nome, para divulgar no Instagram e no WhatsApp.</p></article>
+  </section>
+  <section class="pricing" id="plano">
+    <div class="price-card">
+      <p class="tag">Plano mensal</p>
+      <p class="amount">${PLAN_PRICE}<span>por mês</span></p>
+      <ul>
+        <li>Página da empresa com endereço próprio</li>
+        <li>Cardápio ou serviços com fotos e preços</li>
+        <li>Pedidos e agendamentos direto no seu WhatsApp</li>
+        <li>Painel para editar tudo quando quiser</li>
+      </ul>
+      <a class="btn" href="/cadastro">Criar minha página</a>
+    </div>
   </section>
 </main>
 <footer class="wrap foot">© ${new Date().getFullYear()} SystemCorp</footer>`,

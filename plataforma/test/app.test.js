@@ -73,7 +73,9 @@ test('fluxo completo: cadastro, perfil, itens e página pública', async (t) => 
   const { server, port, dataDir } = await start();
   t.after(() => { server.close(); fs.rmSync(dataDir, { recursive: true, force: true }); });
 
-  assert.equal((await request(port, {})).status, 200);
+  const home = await request(port, {});
+  assert.equal(home.status, 200);
+  assert.match(home.text, /R\$ 79,90/);
   assert.equal((await request(port, { path: '/painel' })).headers.location, '/entrar');
 
   const cookie = await signup(port, 'Monstro Burguer', 'hamburgueria', 'dono@monstro.test');

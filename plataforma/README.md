@@ -9,6 +9,8 @@ Sistema em que empresas criam a própria página na SystemCorp:
 - **Pedidos (delivery e retirada)**: o cliente monta o carrinho, informa nome, endereço, pagamento e troco, e o pedido vai pronto para o WhatsApp da empresa.
 - **Agendamento** (barbearias, salões): o cliente escolhe serviço, dia e horário, e o pedido de agendamento vai para o WhatsApp.
 
+**Mensalidade para as empresas: R$ 79,90 por mês.** O valor aparece na página inicial do sistema e fica em `PLAN_PRICE`, no começo de `lib/views.js`.
+
 Tipos já previstos: barbearia, salão, hamburgueria, pizzaria, lanchonete, restaurante e outro. O modo de atendimento (pedidos ou agendamento) vem do tipo e pode ser trocado no painel.
 
 ## Rodar no computador
