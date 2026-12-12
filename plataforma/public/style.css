@@ -29,8 +29,12 @@ h1 b,.h2 b{font-weight:800}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px}
 .top nav{display:flex;align-items:center;gap:8px}
 .top form{margin:0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:1.1rem}
-.mark{width:26px;height:18px;background:var(--fg);transform:skewX(-30deg);border-radius:3px 10px 3px 10px}
+.brand{display:flex;align-items:center}
+.brand img{height:56px;width:auto;display:block}
+.tabs{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%;overflow-x:auto}
+.tabs a{padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:800;font-size:.9rem;color:var(--mut);white-space:nowrap}
+.tabs a:hover{color:var(--fg)}
+.tabs a[aria-current=page]{background:var(--fg);color:var(--bg)}
 
 /* Página inicial da plataforma */
 .intro{padding:32px 0 56px}

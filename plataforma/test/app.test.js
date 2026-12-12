@@ -75,7 +75,13 @@ test('fluxo completo: cadastro, perfil, itens e página pública', async (t) => 
 
   const home = await request(port, {});
   assert.equal(home.status, 200);
-  assert.match(home.text, /R\$ 79,90/);
+  assert.match(home.text, /Sua empresa está pronta/, 'aba Sites: site de planos');
+  assert.match(home.text, /href="sistema\/"/);
+  assert.equal((await request(port, { path: '/assets/logo.jpg' })).status, 200);
+  const sistema = await request(port, { path: '/sistema' });
+  assert.equal(sistema.status, 200);
+  assert.match(sistema.text, /R\$ 79,90/);
+  assert.equal((await request(port, { path: '/sistema/' })).status, 200);
   assert.equal((await request(port, { path: '/painel' })).headers.location, '/entrar');
 
   const cookie = await signup(port, 'Monstro Burguer', 'hamburgueria', 'dono@monstro.test');

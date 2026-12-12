@@ -24,7 +24,10 @@ ${body}
 // Mensalidade do sistema para as empresas.
 const PLAN_PRICE = 'R$ 79,90';
 
-const brand = `<a class="brand" href="/"><span class="mark" aria-hidden="true"></span>SystemCorp</a>`;
+const brand = `<a class="brand" href="/"><img src="/assets/logo.jpg" alt="SystemCorp"></a>`;
+
+// Mesmas abas do site de planos.
+const tabs = `<nav class="wrap"><div class="tabs" aria-label="Seções do site"><a href="/">Sites</a><a href="/sistema" aria-current="page">Sistema para empresas</a></div></nav>`;
 
 function topbar(user) {
   const right = user
@@ -39,6 +42,7 @@ function landing({ user }) {
     title: 'SystemCorp — A página da sua empresa',
     description: 'Crie a página da sua empresa com cardápio, serviços, preços e contato. Receba pedidos e agendamentos pelo WhatsApp.',
     body: `${topbar(user)}
+${tabs}
 <main class="wrap">
   <section class="intro">
     <h1>A página da sua empresa, <b>pronta em minutos.</b></h1>

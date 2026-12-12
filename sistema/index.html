@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistema para empresas — SystemCorp</title>
+<meta name="description" content="Sistema da SystemCorp para empresas: página própria com cardápio ou serviços, pedidos e agendamentos pelo WhatsApp. R$ 79,90 por mês.">
+<meta name="theme-color" content="#fff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#000;--mut:#525252;--line:#e5e5e5;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Manrope,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+header img{height:56px;width:auto;display:block}
+.btn{display:inline-block;background:var(--fg);color:var(--bg);font-weight:800;font-size:.95rem;text-decoration:none;padding:16px 28px;border-radius:999px;border:1px solid var(--fg);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sm{padding:11px 20px;font-size:.85rem}
+.btn.ghost{background:transparent;color:var(--fg)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.tabs{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%;margin:0 0 8px;overflow-x:auto}
+.tabs a{padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:800;font-size:.9rem;color:var(--mut);white-space:nowrap}
+.tabs a:hover{color:var(--fg)}
+.tabs a[aria-current=page]{background:var(--fg);color:var(--bg)}
+h1{font-size:clamp(1.9rem,5vw,3.2rem);letter-spacing:-.02em;font-weight:300;line-height:1.1;margin:32px 0 20px;max-width:20ch}
+h1 b{font-weight:800}
+.lead{color:var(--mut);font-size:1.1rem;max-width:56ch;margin:0 0 28px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:32px 0 56px}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--mut)}
+.features{display:grid;gap:16px;margin-bottom:56px}
+@media(min-width:760px){.features{grid-template-columns:repeat(3,1fr)}}
+.features article{border:1px solid var(--line);border-radius:20px;padding:24px}
+.features h2{margin:0 0 6px;font-size:1.15rem}
+.features p{margin:0;color:var(--mut)}
+.price-card{max-width:440px;border:2px solid var(--fg);border-radius:24px;padding:28px;margin-bottom:80px;box-shadow:0 24px 60px -30px rgba(0,0,0,.3)}
+.price-card .tag{margin:0;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.price-card .amount{margin:8px 0 20px;font-size:2.6rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+.price-card .amount span{display:block;margin-top:8px;font-size:.9rem;font-weight:500;color:var(--mut);letter-spacing:0}
+.price-card ul{list-style:none;padding:20px 0 0;margin:0 0 24px;border-top:1px solid var(--line);display:grid;gap:10px}
+.price-card li{position:relative;padding-left:24px}
+.price-card li::before{content:"✓";position:absolute;left:0;font-weight:800}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer img{height:40px;display:block}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a href="../"><img src="../assets/logo.jpg" alt="SystemCorp"></a>
+  <a class="btn sm" href="../#orcamento">Fale com a gente</a>
+</header>
+<nav class="tabs" aria-label="Seções do site">
+  <a href="../">Sites</a>
+  <a href="./" aria-current="page">Sistema para empresas</a>
+</nav>
+
+<main>
+  <h1>A página da sua empresa, <b>pronta em minutos.</b></h1>
+  <p class="lead">Cadastre sua empresa, coloque fotos, preços e contatos. Seus clientes fazem pedidos e agendamentos direto no seu WhatsApp.</p>
+  <div class="row">
+    <a class="btn" href="https://wa.me/5535992185770?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20SystemCorp%20e%20quero%20usar%20o%20sistema%20para%20empresas." target="_blank" rel="noopener">Quero usar o sistema</a>
+    <a class="btn ghost" href="#plano">Ver preço</a>
+  </div>
+  <ul class="chips"><li>Barbearias</li><li>Hamburguerias</li><li>Pizzarias</li><li>Lanchonetes</li><li>Restaurantes</li><li>Salões</li></ul>
+
+  <section class="features">
+    <article><h2>Delivery</h2><p>Cardápio com fotos e preços. O cliente monta o pedido e envia pelo WhatsApp com endereço e forma de pagamento.</p></article>
+    <article><h2>Agendamento</h2><p>Lista de serviços com preço e duração. O cliente escolhe dia e horário e manda o pedido de agendamento.</p></article>
+    <article><h2>Endereço próprio</h2><p>Cada empresa ganha um endereço com o próprio nome, para divulgar no Instagram e no WhatsApp.</p></article>
+  </section>
+
+  <section class="price-card" id="plano">
+    <p class="tag">Plano mensal</p>
+    <p class="amount">R$ 79,90<span>por mês</span></p>
+    <ul>
+      <li>Página da empresa com endereço próprio</li>
+      <li>Cardápio ou serviços com fotos e preços</li>
+      <li>Pedidos e agendamentos direto no seu WhatsApp</li>
+      <li>Painel para editar tudo quando quiser</li>
+    </ul>
+    <a class="btn" href="https://wa.me/5535992185770?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20SystemCorp%20e%20quero%20usar%20o%20sistema%20para%20empresas." target="_blank" rel="noopener">Quero usar o sistema</a>
+  </section>
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <img src="../assets/logo.jpg" alt="SystemCorp">
+    <span>© 2026 SystemCorp</span>
+  </div>
+</footer>
+</body>
+</html>

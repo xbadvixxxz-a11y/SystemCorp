@@ -15,7 +15,7 @@ const KINDS = {
 const RESERVED = new Set([
   'www', 'app', 'api', 'admin', 'painel', 'mail', 'email', 'smtp', 'ftp', 'cdn',
   'static', 'uploads', 'cadastro', 'entrar', 'sair', 'suporte', 'ajuda', 'blog',
-  'systemcorp', 'localhost', 'teste', 'test', 'dev', 'staging',
+  'systemcorp', 'sistema', 'assets', 'localhost', 'teste', 'test', 'dev', 'staging',
 ]);
 
 function esc(value) {

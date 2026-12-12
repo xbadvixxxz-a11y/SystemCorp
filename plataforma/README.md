@@ -1,6 +1,10 @@
 # Plataforma SystemCorp
 
-Sistema em que empresas criam a própria página na SystemCorp:
+Sistema em que empresas criam a própria página na SystemCorp.
+
+Ele roda junto com o site de planos: no endereço principal, a aba **Sites** mostra o site de planos (o `index.html` da raiz do repositório) e a aba **Sistema para empresas** (`/sistema`) mostra o sistema, com cadastro e login. No GitHub Pages, que não roda servidor, a aba do sistema abre a página de apresentação `sistema/index.html`, com o botão indo para o WhatsApp.
+
+O que o sistema faz:
 
 - **Cadastro e login** do dono da empresa.
 - **Painel** para editar nome, tipo, descrição, logo, foto de capa, WhatsApp, telefone, Instagram, endereço, horário e taxa de entrega.
@@ -23,7 +27,7 @@ npm install
 npm start
 ```
 
-Abra http://localhost:3000. As páginas das empresas abrem em `http://nome.localhost:3000` (Chrome e Firefox entendem `*.localhost`) e também em `http://localhost:3000/e/nome`.
+Abra http://localhost:3000 (site de planos) e http://localhost:3000/sistema (sistema). As páginas das empresas abrem em `http://nome.localhost:3000` (Chrome e Firefox entendem `*.localhost`) e também em `http://localhost:3000/e/nome`.
 
 Testes automáticos: `npm test`.
 
@@ -117,6 +121,7 @@ Depois rode `sudo systemctl reload caddy`. O Caddy pede o certificado de cada su
 | `PUBLIC_PORT` | Porta mostrada nos links (só para testes locais) | a mesma de `PORT` sem `BASE_DOMAIN`; nenhuma com ele |
 | `TRUST_PROXY` | `1` quando roda atrás do Caddy ou de outro proxy | desligado |
 | `DATA_DIR` | Pasta do banco e das fotos | `plataforma/data` |
+| `SITE_DIR` | Pasta do site de planos (`index.html` e `assets/`) | a raiz do repositório |
 
 ## Próximos passos possíveis
 

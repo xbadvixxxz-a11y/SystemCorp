@@ -16,6 +16,8 @@ function createApp(config = {}) {
     publicPort: config.publicPort ?? process.env.PUBLIC_PORT ?? '',
     dataDir: config.dataDir ?? process.env.DATA_DIR ?? path.join(__dirname, 'data'),
     trustProxy: config.trustProxy ?? process.env.TRUST_PROXY === '1',
+    // Pasta do site de planos da SystemCorp (index.html e assets/), servido na página inicial.
+    siteDir: config.siteDir ?? process.env.SITE_DIR ?? path.join(__dirname, '..'),
   };
   const uploadsDir = path.join(cfg.dataDir, 'uploads');
   fs.mkdirSync(uploadsDir, { recursive: true });
@@ -37,6 +39,7 @@ function createApp(config = {}) {
     next();
   });
   app.use('/static', express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
+  app.use('/assets', express.static(path.join(cfg.siteDir, 'assets'), { maxAge: '1h' }));
   app.use('/uploads', express.static(uploadsDir, { maxAge: '7d', fallthrough: false }));
   app.use(express.urlencoded({ extended: false, limit: '100kb' }));
 
@@ -149,7 +152,9 @@ function createApp(config = {}) {
   });
 
   // ---------- Páginas do site principal ----------
-  app.get('/', (req, res) => res.send(views.landing({ user: req.user })));
+  // Aba "Sites": o site de planos da SystemCorp. Aba "Sistema para empresas": a plataforma.
+  app.get('/', (req, res) => res.sendFile(path.join(cfg.siteDir, 'index.html')));
+  app.get('/sistema', (req, res) => res.send(views.landing({ user: req.user })));
   app.get('/e/:slug', (req, res) => renderStore(String(req.params.slug).toLowerCase(), res));
 
   app.get('/cadastro', (req, res) => (req.user ? res.redirect('/painel') : res.send(views.authPage({ mode: 'cadastro' }))));
@@ -193,7 +198,7 @@ function createApp(config = {}) {
   app.post('/sair', (req, res) => {
     auth.destroySession(db, req.token);
     res.clearCookie(auth.COOKIE, { path: '/' });
-    res.redirect(303, '/');
+    res.redirect(303, '/sistema');
   });
 
   // ---------- Painel ----------
