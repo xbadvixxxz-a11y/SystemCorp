@@ -82,6 +82,8 @@ test('fluxo completo: cadastro, perfil, itens e página pública', async (t) => 
   assert.match(home.text, /data-sistema-login href="\/entrar">/);
   assert.doesNotMatch(home.text, /wa\.me[^"]*no%20sistema/);
   assert.equal((await request(port, { path: '/assets/logo.jpg' })).status, 200);
+  assert.equal((await request(port, { path: '/amostras/capas/organic.jpg' })).status, 200);
+  assert.match(home.text, /id="amostras"/);
   assert.equal((await request(port, { path: '/sistema' })).headers.location, '/#sistema');
   assert.equal((await request(port, { path: '/painel' })).headers.location, '/entrar');
 

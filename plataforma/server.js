@@ -40,6 +40,7 @@ function createApp(config = {}) {
   });
   app.use('/static', express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
   app.use('/assets', express.static(path.join(cfg.siteDir, 'assets'), { maxAge: '1h' }));
+  app.use('/amostras', express.static(path.join(cfg.siteDir, 'amostras'), { maxAge: '1h' }));
   app.use('/uploads', express.static(uploadsDir, { maxAge: '7d', fallthrough: false }));
   app.use(express.urlencoded({ extended: false, limit: '100kb' }));
 
