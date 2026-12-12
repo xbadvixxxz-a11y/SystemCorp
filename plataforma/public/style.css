@@ -31,10 +31,6 @@ h1 b,.h2 b{font-weight:800}
 .top form{margin:0}
 .brand{display:flex;align-items:center}
 .brand img{height:56px;width:auto;display:block}
-.tabs{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%;overflow-x:auto}
-.tabs a{padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:800;font-size:.9rem;color:var(--mut);white-space:nowrap}
-.tabs a:hover{color:var(--fg)}
-.tabs a[aria-current=page]{background:var(--fg);color:var(--bg)}
 
 /* Página inicial da plataforma */
 .intro{padding:32px 0 56px}
