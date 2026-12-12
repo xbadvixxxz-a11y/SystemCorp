@@ -1,0 +1,16 @@
+{
+  "name": "systemcorp-plataforma",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plataforma SystemCorp: empresas criam a própria página com cardápio, serviços, pedidos e agendamentos pelo WhatsApp.",
+  "type": "commonjs",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "5.1.0",
+    "multer": "2.0.2"
+  }
+}
