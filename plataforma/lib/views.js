@@ -21,56 +21,13 @@ ${body}
 </html>`;
 }
 
-// Mensalidade do sistema para as empresas.
-const PLAN_PRICE = 'R$ 79,90';
-
 const brand = `<a class="brand" href="/"><img src="/assets/logo.jpg" alt="SystemCorp"></a>`;
-
-// Mesmas abas do site de planos.
-const tabs = `<nav class="wrap"><div class="tabs" aria-label="Seções do site"><a href="/">Sites</a><a href="/sistema" aria-current="page">Sistema para empresas</a></div></nav>`;
 
 function topbar(user) {
   const right = user
     ? `<a class="btn sm ghost" href="/painel">Meu painel</a>`
     : `<a class="link" href="/entrar">Entrar</a><a class="btn sm" href="/cadastro">Criar conta</a>`;
   return `<header class="wrap top">${brand}<nav>${right}</nav></header>`;
-}
-
-function landing({ user }) {
-  const kinds = ['Barbearias', 'Hamburguerias', 'Pizzarias', 'Lanchonetes', 'Restaurantes', 'Salões'];
-  return layout({
-    title: 'SystemCorp — A página da sua empresa',
-    description: 'Crie a página da sua empresa com cardápio, serviços, preços e contato. Receba pedidos e agendamentos pelo WhatsApp.',
-    body: `${topbar(user)}
-${tabs}
-<main class="wrap">
-  <section class="intro">
-    <h1>A página da sua empresa, <b>pronta em minutos.</b></h1>
-    <p class="lead">Cadastre sua empresa, coloque fotos, preços e contatos. Seus clientes fazem pedidos e agendamentos direto no seu WhatsApp.</p>
-    <div class="row"><a class="btn" href="/cadastro">Criar minha página</a><a class="btn ghost" href="#plano">Ver preço</a></div>
-    <ul class="chips">${kinds.map((k) => `<li>${k}</li>`).join('')}</ul>
-  </section>
-  <section class="features">
-    <article><h3>Delivery</h3><p>Cardápio com fotos e preços. O cliente monta o pedido e envia pelo WhatsApp com endereço e forma de pagamento.</p></article>
-    <article><h3>Agendamento</h3><p>Lista de serviços com preço e duração. O cliente escolhe dia e horário e manda o pedido de agendamento.</p></article>
-    <article><h3>Endereço próprio</h3><p>Cada empresa ganha um endereço com o próprio nome, para divulgar no Instagram e no WhatsApp.</p></article>
-  </section>
-  <section class="pricing" id="plano">
-    <div class="price-card">
-      <p class="tag">Plano mensal</p>
-      <p class="amount">${PLAN_PRICE}<span>por mês</span></p>
-      <ul>
-        <li>Página da empresa com endereço próprio</li>
-        <li>Cardápio ou serviços com fotos e preços</li>
-        <li>Pedidos e agendamentos direto no seu WhatsApp</li>
-        <li>Painel para editar tudo quando quiser</li>
-      </ul>
-      <a class="btn" href="/cadastro">Criar minha página</a>
-    </div>
-  </section>
-</main>
-<footer class="wrap foot">© ${new Date().getFullYear()} SystemCorp</footer>`,
-  });
 }
 
 function authPage({ mode, error = '', values = {} }) {
@@ -270,4 +227,4 @@ function notFound({ homeUrl }) {
   });
 }
 
-module.exports = { landing, authPage, panel, publicPage, notFound };
+module.exports = { authPage, panel, publicPage, notFound };

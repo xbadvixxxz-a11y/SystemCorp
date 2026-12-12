@@ -152,9 +152,19 @@ function createApp(config = {}) {
   });
 
   // ---------- Páginas do site principal ----------
-  // Aba "Sites": o site de planos da SystemCorp. Aba "Sistema para empresas": a plataforma.
-  app.get('/', (req, res) => res.sendFile(path.join(cfg.siteDir, 'index.html')));
-  app.get('/sistema', (req, res) => res.send(views.landing({ user: req.user })));
+  // Uma página só: planos de site próprio (Opção 1) e o perfil no sistema (Opção 2).
+  // No GitHub Pages o botão do sistema vai para o WhatsApp; aqui ele vira cadastro/login.
+  app.get('/', (req, res) => {
+    let html = fs.readFileSync(path.join(cfg.siteDir, 'index.html'), 'utf8');
+    html = html
+      .replace(/<a class="btn" data-sistema-cta href="[^"]*"[^>]*>[^<]*<\/a>/,
+        req.user ? '<a class="btn" data-sistema-cta href="/painel">Abrir meu painel</a>'
+          : '<a class="btn" data-sistema-cta href="/cadastro">Criar meu perfil</a>')
+      .replace(/<a class="login" data-sistema-login href="[^"]*" hidden>/,
+        req.user ? '<a class="login" data-sistema-login href="/painel" hidden>' : '<a class="login" data-sistema-login href="/entrar">');
+    res.type('html').send(html);
+  });
+  app.get(['/sistema', '/sistema/'], (req, res) => res.redirect(301, '/#sistema'));
   app.get('/e/:slug', (req, res) => renderStore(String(req.params.slug).toLowerCase(), res));
 
   app.get('/cadastro', (req, res) => (req.user ? res.redirect('/painel') : res.send(views.authPage({ mode: 'cadastro' }))));
@@ -198,7 +208,7 @@ function createApp(config = {}) {
   app.post('/sair', (req, res) => {
     auth.destroySession(db, req.token);
     res.clearCookie(auth.COOKIE, { path: '/' });
-    res.redirect(303, '/sistema');
+    res.redirect(303, '/#sistema');
   });
 
   // ---------- Painel ----------

@@ -17,11 +17,30 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:Manrope,Inter,sys
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
 header img{height:56px;width:auto;display:block}
-/* ===== Abas do site: Sites | Sistema para empresas ===== */
-.tabs{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%;margin:0 0 8px;overflow-x:auto}
-.tabs a{padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:800;font-size:.9rem;color:var(--mut);white-space:nowrap}
-.tabs a:hover{color:var(--fg)}
-.tabs a[aria-current=page]{background:var(--fg);color:var(--bg)}
+/* ===== Topo: título e atalhos para as duas opções ===== */
+.intro{padding:24px 0 8px}
+.intro h1{margin-bottom:20px}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump a{border:1px solid var(--fg);border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:800;font-size:.9rem;color:var(--fg)}
+.jump a:hover{background:var(--fg);color:var(--bg)}
+.kicker{display:block;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.sub{color:var(--mut);font-size:1.05rem;max-width:56ch;margin:0}
+
+/* ===== Perfil no sistema ===== */
+.sys{display:grid;gap:32px;align-items:start}
+@media(min-width:900px){.sys{grid-template-columns:1fr 420px;gap:56px}}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:24px 0 0}
+.kinds li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--mut)}
+.sys-card{border:2px solid var(--fg);border-radius:24px;padding:28px;box-shadow:0 24px 60px -30px rgba(0,0,0,.3)}
+.sys-card .price{font-size:2.4rem;font-weight:800;letter-spacing:-.02em;line-height:1;margin:0 0 20px}
+.sys-card .price span{display:block;margin-top:8px;font-size:.9rem;font-weight:500;color:var(--mut);letter-spacing:0}
+.sys-card ul{list-style:none;padding:20px 0 0;margin:0 0 24px;border-top:1px solid var(--line);display:grid;gap:10px}
+.sys-card li{position:relative;padding-left:24px;color:#262626}
+.sys-card li::before{content:"✓";position:absolute;left:0;font-weight:800;color:var(--fg)}
+.sys-card small{display:block;color:var(--mut);font-size:.95rem;margin-bottom:6px}
+.sys-card .btn{display:block;text-align:center}
+.sys-card .login{display:block;text-align:center;margin-top:12px;color:var(--fg);font-weight:500}
+[hidden]{display:none!important}
 .btn{display:inline-block;background:var(--fg);color:var(--bg);font-weight:800;font-size:.95rem;text-decoration:none;padding:16px 28px;border-radius:999px;border:1px solid var(--fg);cursor:pointer;transition:transform .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
@@ -36,7 +55,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 footer img{height:40px;display:block}
 
 /* ===== Planos (primeira coisa do site) ===== */
-#planos{padding:32px 0 80px;border-top:0}
+#planos{padding:48px 0 80px;border-top:0}
 .plans{display:grid;gap:32px;margin-top:40px}
 /* Grade flexível: aceita novos planos sem mudar o CSS */
 @media(min-width:900px){.plans{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:stretch}}
@@ -84,14 +103,20 @@ footer img{height:40px;display:block}
   <img src="assets/logo.jpg" alt="SystemCorp">
   <a class="btn sm" href="#orcamento">Fale com a gente</a>
 </header>
-<nav class="tabs" aria-label="Seções do site">
-  <a href="./" aria-current="page">Sites</a>
-  <a href="sistema/">Sistema para empresas</a>
-</nav>
 
 <main>
-<section id="planos">
+<div class="intro">
   <h1>Sua empresa está pronta para <b>crescer</b> na internet?</h1>
+  <nav class="jump" aria-label="Escolha uma opção">
+    <a href="#planos">Site próprio</a>
+    <a href="#sistema">Perfil no sistema</a>
+  </nav>
+</div>
+
+<section id="planos">
+  <span class="kicker">Opção 1</span>
+  <h2>Site próprio, <b>criado do zero</b></h2>
+  <p class="sub">Um site exclusivo para a sua empresa, feito pela nossa equipe.</p>
 
   <div class="plans">
     <article class="plan">
@@ -148,7 +173,32 @@ footer img{height:40px;display:block}
     </article>
   </div>
   <span class="swipe" aria-hidden="true">Deslize para ver mais →</span>
+</section>
 
+<!-- ===== Perfil no sistema: a empresa cria só o perfil dela na SystemCorp ===== -->
+<section id="sistema">
+  <div class="sys">
+    <div>
+      <span class="kicker">Opção 2</span>
+      <h2>Só o perfil da empresa, <b>no nosso sistema</b></h2>
+      <p class="sub">Você mesmo cria o perfil da sua empresa, com cardápio ou serviços, fotos, preços e contatos. Pedidos e agendamentos chegam no seu WhatsApp.</p>
+      <ul class="kinds"><li>Barbearias</li><li>Hamburguerias</li><li>Pizzarias</li><li>Lanchonetes</li><li>Restaurantes</li><li>Salões</li></ul>
+    </div>
+    <div class="sys-card">
+      <small>Plano mensal</small>
+      <p class="price">R$ 79,90<span>por mês</span></p>
+      <ul>
+        <li>Perfil da empresa com endereço próprio</li>
+        <li>Cardápio ou serviços com fotos e preços</li>
+        <li>Pedidos de delivery pelo WhatsApp</li>
+        <li>Agendamento de horários pelo WhatsApp</li>
+        <li>Painel para editar tudo quando quiser</li>
+      </ul>
+      <!-- No servidor da plataforma estes links viram "Criar conta" (/cadastro) e "Entrar" (/entrar). -->
+      <a class="btn" data-sistema-cta href="https://wa.me/5535992185770?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20SystemCorp%20e%20quero%20criar%20o%20perfil%20da%20minha%20empresa%20no%20sistema." target="_blank" rel="noopener">Criar meu perfil</a>
+      <a class="login" data-sistema-login href="entrar" hidden>Já tenho conta: entrar</a>
+    </div>
+  </div>
 </section>
 
 <section id="orcamento">

@@ -2,7 +2,7 @@
 
 Sistema em que empresas criam a própria página na SystemCorp.
 
-Ele roda junto com o site de planos: no endereço principal, a aba **Sites** mostra o site de planos (o `index.html` da raiz do repositório) e a aba **Sistema para empresas** (`/sistema`) mostra o sistema, com cadastro e login. No GitHub Pages, que não roda servidor, a aba do sistema abre a página de apresentação `sistema/index.html`, com o botão indo para o WhatsApp.
+Ele roda junto com o site de planos, **na mesma página**: o `index.html` da raiz do repositório mostra a **Opção 1** (site próprio, criado do zero) e a **Opção 2** (perfil da empresa no sistema, seção `#sistema`). Quando a página é servida por este sistema, o botão "Criar meu perfil" vai para o cadastro e aparece o link "Já tenho conta: entrar". No GitHub Pages, que não roda servidor, o botão vai para o WhatsApp.
 
 O que o sistema faz:
 
@@ -13,7 +13,7 @@ O que o sistema faz:
 - **Pedidos (delivery e retirada)**: o cliente monta o carrinho, informa nome, endereço, pagamento e troco, e o pedido vai pronto para o WhatsApp da empresa.
 - **Agendamento** (barbearias, salões): o cliente escolhe serviço, dia e horário, e o pedido de agendamento vai para o WhatsApp.
 
-**Mensalidade para as empresas: R$ 79,90 por mês.** O valor aparece na página inicial do sistema e fica em `PLAN_PRICE`, no começo de `lib/views.js`.
+**Mensalidade para as empresas: R$ 79,90 por mês.** O valor aparece na seção "Opção 2" do `index.html` da raiz do repositório.
 
 Tipos já previstos: barbearia, salão, hamburgueria, pizzaria, lanchonete, restaurante e outro. O modo de atendimento (pedidos ou agendamento) vem do tipo e pode ser trocado no painel.
 
@@ -27,7 +27,7 @@ npm install
 npm start
 ```
 
-Abra http://localhost:3000 (site de planos) e http://localhost:3000/sistema (sistema). As páginas das empresas abrem em `http://nome.localhost:3000` (Chrome e Firefox entendem `*.localhost`) e também em `http://localhost:3000/e/nome`.
+Abra http://localhost:3000 (planos e sistema na mesma página). As páginas das empresas abrem em `http://nome.localhost:3000` (Chrome e Firefox entendem `*.localhost`) e também em `http://localhost:3000/e/nome`.
 
 Testes automáticos: `npm test`.
 
